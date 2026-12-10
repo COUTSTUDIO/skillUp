@@ -64,4 +64,14 @@ Run Maven commands from the `backend/` directory. `-DskipTests` compiles the app
 - `/instructor` — instructor course assignment and profile APIs.
 - `/instructor/batches` — batches, eligible students, rosters, attendance, assignments, and live classes.
 
+## Implemented platform features
+
+- Role-specific student, instructor, and admin access, with separate frontend dashboards and protected operations.
+- Student Google OAuth plus JWT access/refresh token support using HTTP-only cookies. The instructor and admin authentication flows are separate and have different response/cookie behavior.
+- Admin-managed instructor invitations. Invitation tokens are random, stored as hashes, and checked for pending status and expiry before registration. The service currently sets a one-hour expiry; its email body currently states 24 hours.
+- Razorpay order creation and payment signature verification before paid enrollment is recorded.
+- Email integration for instructor invitations and demo details, plus Twilio WhatsApp delivery for demo links.
+- Public visitor registration/demo requests. Admins provide the scheduled live demo link for dispatch by WhatsApp and email.
+- Instructor tools for assigned courses, format-aware batches and student rosters, assignments, attendance, live classes, and meeting links.
+
 See [the API guide](../docs/api.md) for route groups and [the architecture guide](../docs/architecture.md) for format and enrollment rules.

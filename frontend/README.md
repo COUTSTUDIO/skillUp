@@ -37,6 +37,12 @@ npm run preview  Serve the production bundle locally
 - `/instructor`, `/instructor/batches/...` — instructor workspace, batches, assignments, and attendance.
 - `/admin/login`, `/admin/...` — admin console.
 
+The public visitor flow supports booking a demo without first creating a student account. The visitor provides contact details and requests a demo; after an admin schedules the session and provides its live link, the backend sends the link to the visitor through WhatsApp and email.
+
+Instructor registration is invitation-based. The admin sends an email invitation; the acceptance page validates its token with the backend before presenting registration. The token is short-lived and single-use. Current backend expiry is one hour; the invitation email wording says 24 hours, so those values should be aligned.
+
+Google OAuth is available for student sign-in. Student, instructor, and admin areas use separate role-specific auth and dashboard flows. Student API access uses JWT access and refresh cookies; see [the architecture guide](../docs/architecture.md) for the distinctions between flows.
+
 The route table is in `src/main.jsx`. API origin and URL helpers are in `src/shared/config/api.js`; the student API wrapper is `src/api.js`, and instructor requests are handled by `features/instructorDashboard/services/instructorApi.js`.
 
 ## Course format behavior

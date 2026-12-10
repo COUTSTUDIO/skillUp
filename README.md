@@ -10,10 +10,14 @@ The application has two independently run parts:
 ## Main capabilities
 
 - Public marketing site, course catalogue, and course details.
-- Student registration, sign-in, Google OAuth, course enrollment, and dashboards.
+- Separate student, instructor, and admin authentication roles with role-specific dashboards.
+- Student registration and sign-in, Google OAuth, course enrollment, and learning dashboards.
+- Admin-driven instructor onboarding: the admin sends an invitation email with a short-lived, single-use registration token.
 - Razorpay course payments. Students provide a phone number and select an available learning format before checkout.
-- Admin management for courses, students, instructors, visitors, demo requests, and instructor course assignments.
-- Instructor dashboard for assigned courses, batches, class links, attendance, and assignments.
+- Admin management for students, courses, instructors, visitors, demo requests, and instructor course assignments.
+- Instructor dashboard for assigned courses, batches and student rosters, course resources, class links, attendance, and assignments.
+- Email delivery for instructor invitations and scheduled demo class details; Twilio WhatsApp integration for demo links.
+- JWT authentication with access and refresh tokens in HTTP-only cookies where supported by the role's auth flow.
 - Course learning formats are `ONLINE`, `OFFLINE`, or `BOTH`. Students enroll in one format; instructors can be assigned one or both formats; each batch belongs to one course and one format.
 
 ## Repository layout
@@ -112,6 +116,9 @@ The frontend reads `VITE_API_BASE_URL` and `VITE_INSTRUCTOR_ID`. Vite variables 
 - Course and instructor formats are validated by the backend as well as the frontend.
 - A batch roster only includes active enrollments for the batch's course and format.
 - Payment enrollment is completed after Razorpay payment verification.
+- Visitor demo booking is available without a student account. Booking registers the visitor's request; an admin supplies the scheduled live class link, which the backend sends by WhatsApp and email.
+- Instructor invitations are checked for pending status and expiry during acceptance and registration. The backend currently sets a one-hour expiry, while the invitation email says 24 hours; align the email wording with the implementation before relying on that message.
+- Google OAuth is configured for student authentication. Instructor onboarding and admin access use their separate role-specific flows.
 - Backend CORS currently allows the local frontend origin `http://localhost:5173`; update the security configuration for other deployment origins.
 
 ## Documentation

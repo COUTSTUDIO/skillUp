@@ -14,6 +14,14 @@ flowchart LR
 
 The frontend and backend run separately in development. The browser uses `VITE_API_BASE_URL` (default `http://localhost:8080`) for API calls. The backend uses cookie-based authentication and role-based Spring Security rules.
 
+## Roles, authentication, and onboarding
+
+The application has separate student, instructor, and admin roles with separate login experiences and dashboards. Spring Security protects role-specific operations. Student signup/login supports Google OAuth; instructor accounts are created through admin-issued invitations; admins use the admin login flow.
+
+For instructor onboarding, an admin enters the instructor's email and the backend sends an invitation link. The random token is stored as a hash, checked while pending, and rejected after expiry or use. The current service configures a one-hour expiry, although the invitation email currently says 24 hours. The instructor opens the link, the backend validates the token, and the registration form submits the token with the registration details.
+
+Student authentication uses JWT access and refresh tokens in HTTP-only cookies, with an access token refresh endpoint. Cookie `secure` flags and local origins are development settings and must be reviewed for HTTPS deployment. Instructor and admin auth flows are separate; token/cookie behavior differs by flow, so consult their controllers when changing it.
+
 ## Frontend organization
 
 - `src/main.jsx` defines public, student, instructor, and admin routes.
@@ -29,6 +37,10 @@ The frontend and backend run separately in development. The browser uses `VITE_A
 ## Backend organization
 
 The backend is grouped by domain under `com.eplatform.ntech`: authentication/security, courses, enrollments, payments, students, instructors, batches, assignments, attendance, live classes, visitors, and admin operations. Each domain generally contains a controller, service, DTOs, and repositories/entities as needed.
+
+## Administration and instruction
+
+Admins manage student records, courses, instructors, and instructor course assignments. They can initiate instructor onboarding and manage visitor/demo requests. Instructors work with their assigned courses and formats, create batches, add eligible enrolled students, publish batch assignments, record attendance, manage meeting links/live classes, and access course resources. Course catalogue content and course media management are administered through the course management APIs.
 
 ## Course and teaching formats
 
@@ -75,6 +87,15 @@ erDiagram
 6. After successful verification, the backend creates the enrollment and saves the selected mode.
 
 The verified payment step is the enrollment path used by the frontend. The direct student enrollment endpoint also requires phone number and format and validates the selected mode.
+
+## Visitor demo flow
+
+1. A visitor submits their contact details and demo request without signing in.
+2. The backend stores the visitor and records that a demo was requested.
+3. An admin schedules the demo and submits its live link with the visitor's contact details.
+4. The backend attempts to send the link through Twilio WhatsApp and email.
+
+The visitor booking endpoint itself does not generate or send the live link; delivery happens in the admin send-demo flow.
 
 ## Instructor assignment and batch flow
 

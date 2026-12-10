@@ -8,15 +8,20 @@ The API base URL defaults to `http://localhost:8080`. Protected endpoints use th
 | --- | --- | --- |
 | POST | `/auth/user/signup` | Create a student account. |
 | POST | `/auth/user/login` | Student login. |
+| GET | `/auth/user/google` | Begin student Google OAuth. |
 | GET | `/auth/user/authorize` | Check the current student session. |
 | POST | `/auth/user/refresh` | Refresh student access. |
 | POST | `/auth/user/logout` | End the student session. |
-| POST | `/auth/instructor/signUp` | Instructor signup after invitation. |
+| POST | `/auth/instructor/signUp` | Instructor role signup endpoint. The admin-invitation acceptance flow uses `/instructor/public/register` below. |
 | POST | `/auth/instructor/login` | Instructor login. |
 | POST | `/auth/instructor/logout` | End the instructor session. |
 | POST | `/admin/login` | Admin login. |
 | POST | `/admin/logout` | End the admin session. |
 | GET | `/admin/authorize` | Check the current admin session. |
+
+Student authentication issues JWT access and refresh cookies; `POST /auth/user/refresh` refreshes access using the refresh cookie. Instructor authentication uses `/auth/instructor/login` and has a separate response flow. Admin authentication uses `/admin/login`. See the [architecture guide](architecture.md#roles-authentication-and-onboarding) for role and cookie distinctions.
+
+Admin instructor onboarding starts with `GET /admin/onBoardInstructor?email=...`. The instructor opens the emailed link and the frontend validates it with `GET /instructor/public/invitation/{token}` before submitting registration to `POST /instructor/public/register?token=...`. The backend currently sets a one-hour expiration and marks the invitation used after registration; the invitation email text currently says 24 hours.
 
 ## Public courses, visitors, and payments
 
@@ -30,6 +35,8 @@ The API base URL defaults to `http://localhost:8080`. Protected endpoints use th
 | POST | `/payments/verify` | Verify Razorpay signature and complete enrollment. |
 
 Course create/update and delete routes are `POST /courses`, `PUT /courses/{id}`, and `DELETE /courses/{id}`; these require an admin role. Create/update requests are multipart with a JSON `request` part plus `thumbnail` and `demoVideo` file parts.
+
+Visitor demo requests are public and do not require student login. The booking endpoint records the request; it does not itself generate a meeting link. An admin supplies the scheduled live link via `POST /admin/sendDemoClass`, after which the backend attempts to send it through Twilio WhatsApp and email.
 
 ## Student APIs
 
@@ -47,7 +54,7 @@ All student routes are under `/api/student`.
 
 ## Admin APIs
 
-Admin management routes include `GET /admin/visitor`, `GET /admin/student`, `GET /admin/instructor`, `GET /admin/{courseId}`, `GET /admin/onBoardInstructor?email=...`, and `POST /admin/sendDemoClass?id=...`. Demo-class requests include the demo link, scheduled time, and message.
+Admin management routes include `GET /admin/visitor`, `GET /admin/student`, `GET /admin/instructor`, `GET /admin/{courseId}`, `GET /admin/onBoardInstructor?email=...`, and `POST /admin/sendDemoClass`. The send-demo request body includes the recipient contact details and live class link.
 
 ## Instructor and batch APIs
 
