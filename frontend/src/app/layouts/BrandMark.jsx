@@ -17,7 +17,7 @@ export default function BrandMark({ variant = 'default', className = '' }) {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="font-display text-[1.35rem] font-bold tracking-[-0.045em]">NTECH</span>
+      <span className="font-display text-[1.35rem] font-bold tracking-[-0.045em]">SkillUp</span>
     </span>
   );
 }

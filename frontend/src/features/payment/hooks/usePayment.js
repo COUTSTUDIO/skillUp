@@ -27,7 +27,7 @@ export default function usePayment({ onSuccess } = {}) {
           order_id: order.orderId,
           amount: order.amount,
           currency: order.currency,
-          name: 'NTECH',
+          name: 'SkillUp',
           description: order.courseTitle,
           prefill,
           theme: { color: '#0b123d' },

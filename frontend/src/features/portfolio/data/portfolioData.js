@@ -9,7 +9,7 @@
 
 
 export const brand = {
-  name: 'NTECH',
+  name: 'SkillUp',
   tagline: 'Learn practical technology skills. Build real projects. Prepare for your career.',
   description:
     'A technology skill enhancement and training platform focused on practical learning, hands-on projects, mentorship, and career assistance for students and aspiring technology professionals.',
@@ -104,12 +104,12 @@ export const studentMarquee = {
   headline: 'Meet our students',
   description: 'Students building practical skills through guided learning and real projects.',
   images: [
-    { id: 'student-1', src: '/images/student1.jpg', alt: 'NTECH student' },
-    { id: 'student-2', src: '/images/student2.jpg', alt: 'NTECH student' },
-    { id: 'student-3', src: '/images/student3.jpg', alt: 'NTECH student' },
-    { id: 'student-4', src: '/images/student4.jpg', alt: 'NTECH student' },
-    { id: 'student-5', src: '/images/student5.jpg', alt: 'NTECH student' },
-    { id: 'student-6', src: '/images/student6.jpg', alt: 'NTECH student' },
+    { id: 'student-1', src: '/images/student1.jpg', alt: 'SkillUp student' },
+    { id: 'student-2', src: '/images/student2.jpg', alt: 'SkillUp student' },
+    { id: 'student-3', src: '/images/student3.jpg', alt: 'SkillUp student' },
+    { id: 'student-4', src: '/images/student4.jpg', alt: 'SkillUp student' },
+    { id: 'student-5', src: '/images/student5.jpg', alt: 'SkillUp student' },
+    { id: 'student-6', src: '/images/student6.jpg', alt: 'SkillUp student' },
   ],
 };
 

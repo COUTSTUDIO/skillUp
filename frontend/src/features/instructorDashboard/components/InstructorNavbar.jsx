@@ -37,7 +37,7 @@ export default function InstructorNavbar() {
         <div className="flex h-[var(--header-height)] items-center justify-between gap-4">
           <Link
             to="/instructor"
-            aria-label="NTECH — instructor dashboard home"
+            aria-label="SkillUp — instructor dashboard home"
             className="shrink-0 rounded-sm text-foreground"
           >
             <BrandMark />

@@ -13,7 +13,7 @@ const DashboardPage = ({ onNavigate, records }) => {
         <div>
           <div className="admin-page-head__crumb">Overview</div>
           <h1 className="admin-page-head__title">Welcome back</h1>
-          <p className="admin-page-head__subtitle">A quick look at who&rsquo;s on NTECH right now.</p>
+          <p className="admin-page-head__subtitle">A quick look at who&rsquo;s on SkillUp right now.</p>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 # HTTP API overview
 
-The API base URL defaults to `http://localhost:8080`. Protected endpoints use the access cookie established by authentication. Exact DTO fields and validation rules are defined in `backend/src/main/java/com/eplatform/ntech/**/dto` and their controller methods.
+The API base URL defaults to `http://localhost:8080`. Protected endpoints use the access cookie established by authentication. Exact DTO fields and validation rules are defined in `backend/src/main/java/com/eplatform/skillup/**/dto` and their controller methods.
 
 ## Authentication
 

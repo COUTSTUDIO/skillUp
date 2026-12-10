@@ -6,7 +6,7 @@ import RegisterForm from '../components/RegisterForm';
 import ForgotPasswordForm from '../components/ForgotPasswordForm';
 import { checkAuthorizationAdmin } from '../../admin';
 
-const ADMIN_SIGNED_OUT_KEY = 'ntech.admin.signedOut';
+const ADMIN_SIGNED_OUT_KEY = 'skillup.admin.signedOut';
 
 export default function AuthPage({ initialMode = 'login', adminMode = false }) {
   const navigate = useNavigate();

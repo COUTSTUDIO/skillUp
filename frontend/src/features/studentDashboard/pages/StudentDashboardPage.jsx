@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { Container } from '../../../components/ui';
 import MyActiveCourses from '../components/MyActiveCourses';
 import { CoursesSection } from '../../courses';
-import DefaultLayout from '../../../app/layouts/DefaultLayout';
-import { brand, footer, navLinks } from '../../portfolio';
 import { getStudentDashboard } from '../api/api';
 import { toCourseView } from '../../../api';
 
@@ -36,11 +34,11 @@ export default function StudentDashboardPage() {
   const enrolledCourseIds = new Set(courses.map((course) => course.id));
 
   return (
-    <DefaultLayout brand={brand} navLinks={navLinks} footer={footer}>
-      <div className="min-h-screen bg-background">
-        <h1 className="sr-only">Student dashboard</h1>
-        <Container className="pb-16 pt-28">
-          <div className="mt-10">
+    <div className="min-h-screen bg-background">
+      <h1 className="sr-only">Student dashboard</h1>
+      <main id="main">
+        <Container className="pb-16 pt-8">
+          <div>
             {error && (
               <p role="alert" className="mb-4 rounded-md border border-red-300 bg-red-50 p-4 text-small text-red-900">
                 {error}
@@ -57,7 +55,7 @@ export default function StudentDashboardPage() {
             <CoursesSection enrolledCourseIds={enrolledCourseIds} />
           </div>
         </Container>
-      </div>
-    </DefaultLayout>
+      </main>
+    </div>
   );
 }

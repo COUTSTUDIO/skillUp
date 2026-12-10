@@ -30,7 +30,7 @@ const SEARCH_PLACEHOLDER_BY_TAB = {
   'demo-requests': 'Search demo requests...',
   courses: 'Search courses...',
 };
-const ADMIN_SIGNED_OUT_KEY = 'ntech.admin.signedOut';
+const ADMIN_SIGNED_OUT_KEY = 'skillup.admin.signedOut';
 
 /**
  * Admin access is verified against the backend session before data loads.

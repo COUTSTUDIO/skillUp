@@ -7,7 +7,7 @@ export default function AuthLayout({ children, title, subtitle }) {
         <div className="text-center">
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-8 h-8 rounded-lg bg-[var(--color-primary)] text-[var(--color-foreground)] flex items-center justify-center font-bold font-['Bricolage_Grotesque'] text-lg">N</span>
-            <span className="text-xl font-bold font-['Bricolage_Grotesque'] tracking-tight text-[var(--color-foreground)]">NTECH</span>
+            <span className="text-xl font-bold font-['Bricolage_Grotesque'] tracking-tight text-[var(--color-foreground)]">SkillUp</span>
           </div>
           <h2 className="type-h3 text-[var(--color-foreground)]">{title}</h2>
           {subtitle && (

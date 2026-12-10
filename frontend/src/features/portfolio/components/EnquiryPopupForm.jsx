@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useId } from 'react';
  * EnquiryPopupForm
  * ------------------------------------------------------------------
  * A closeable popup form for course enquiries / free demo bookings.
- * Built directly on the NTECH design tokens (theme.css / typography.css) —
+ * Built directly on the SkillUp design tokens (theme.css / typography.css) —
  * no hardcoded colors, radii or fonts. Drop this file into your
  * components folder and import it wherever you need to trigger it.
  *

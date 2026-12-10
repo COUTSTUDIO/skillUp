@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import App from './app/App';
+import StudentDashboardLayout from './app/layouts/StudentDashboardLayout';
 import './styles/globals.css';
 
 import { PortfolioPage } from './features/portfolio';
@@ -10,7 +11,7 @@ import { AuthPage } from './features/auth';
 
 import { InstructorRegistrationPage } from './features/auth';
 
-import { StudentDashboardPage, MyActiveCoursePage } from './features/studentDashboard';
+import { StudentDashboardPage, MyCoursesPage, ExploreCoursesPage, MyActiveCoursePage } from './features/studentDashboard';
 
 import { CourseDetailsPage } from './features/courses';
 
@@ -77,14 +78,28 @@ createRoot(document.getElementById('root')).render(
                     ================================================= */}
 
                 <Route element={<ProtectedRoute />}>
-                    <Route
-                        path="/dashboard"
-                        element={<StudentDashboardPage />}
-                    />
-                    <Route
-                        path="/dashboard/my-courses/:courseId"
-                        element={<MyActiveCoursePage />}
-                    />
+                    <Route element={<StudentDashboardLayout />}>
+                        <Route
+                            path="/dashboard"
+                            element={<StudentDashboardPage />}
+                        />
+                        <Route
+                            path="/dashboard/my-courses"
+                            element={<MyCoursesPage />}
+                        />
+                        <Route
+                            path="/dashboard/my-courses/:courseId"
+                            element={<MyActiveCoursePage />}
+                        />
+                        <Route
+                            path="/dashboard/courses"
+                            element={<ExploreCoursesPage />}
+                        />
+                        <Route
+                            path="/dashboard/courses/:slug"
+                            element={<CourseDetailsPage />}
+                        />
+                    </Route>
                 </Route>
 
 

@@ -1,4 +1,5 @@
 import Icon from './Icon';
+import { Link } from 'react-router-dom';
 
 /**
  * SectionHeader — title, optional hint glyph, optional "view all" link.
@@ -22,12 +23,12 @@ export default function SectionHeader({ id, title, hint, action }) {
       </h2>
 
       {action && (
-        <a
-          href={action.href}
+        <Link
+          to={action.href}
           className="type-small font-medium underline decoration-border-strong underline-offset-4 transition-colors duration-fast ease-standard hover:decoration-foreground"
         >
           {action.label}
-        </a>
+        </Link>
       )}
     </div>
   );

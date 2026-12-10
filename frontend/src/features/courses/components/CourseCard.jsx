@@ -2,7 +2,7 @@ import { Badge } from '../../../components/ui';
 import CourseThumb from './CourseThumb';
 import Icon from '../../../components/ui/Icon';
 import { toSlug } from '../data/coursesData';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getVisitorId } from '../../../shared/visitor';
 import { formatLabel } from '../utils/courseFormats';
 /**
@@ -14,6 +14,7 @@ import { formatLabel } from '../utils/courseFormats';
  */
 export default function CourseCard({ course, setIsEnquiryOpen, isEnrolled = false }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { title, category, description, level, duration, format, price, status, image, fallbackImage, accent } = course;
   const slug = course.slug ?? toSlug(title);
   const handleClick = () => {
@@ -27,7 +28,8 @@ export default function CourseCard({ course, setIsEnquiryOpen, isEnrolled = fals
       return;
     }
     const visitorQuery = visitorId ? `?id=${encodeURIComponent(visitorId)}` : '';
-    navigate(`/courses/${encodeURIComponent(course.id ?? slug)}${visitorQuery}`);
+    const coursePath = encodeURIComponent(course.id ?? slug);
+    navigate(`${pathname.startsWith('/dashboard') ? '/dashboard/courses' : '/courses'}/${coursePath}${visitorQuery}`);
   };
 
   return (

@@ -51,7 +51,7 @@ export default function CoursesSection({ enrolledCourseIds } = {}) {
 
   return (
     <section id="courses" aria-labelledby="courses-title" className="scroll-mt-10">
-      <SectionHeader id="courses-title" title="Explore courses" hint="Programmes offered by NTECH" />
+      <SectionHeader id="courses-title" title="Explore courses" hint="Programmes offered by SkillUp" />
 
       <div className="mt-4">
         <CoursesHeader

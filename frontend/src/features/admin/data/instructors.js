@@ -7,7 +7,7 @@ export const instructorsData = [
   {
     id: 'INS-3001',
     name: 'Rajesh Kulkarni',
-    email: 'rajesh.kulkarni@ntech.com',
+    email: 'rajesh.kulkarni@skillup.com',
     expertise: 'Full Stack Development',
     coursesAssigned: 2,
     joinedDate: '11 Jan, 2026',
@@ -16,7 +16,7 @@ export const instructorsData = [
   {
     id: 'INS-3002',
     name: 'Sneha Reddy',
-    email: 'sneha.reddy@ntech.com',
+    email: 'sneha.reddy@skillup.com',
     expertise: 'Data Analytics',
     coursesAssigned: 1,
     joinedDate: '04 Mar, 2026',
@@ -25,7 +25,7 @@ export const instructorsData = [
   {
     id: 'INS-3003',
     name: 'Manoj Pillai',
-    email: 'manoj.pillai@ntech.com',
+    email: 'manoj.pillai@skillup.com',
     expertise: 'Java Programming',
     coursesAssigned: 3,
     joinedDate: '19 Nov, 2025',
@@ -34,7 +34,7 @@ export const instructorsData = [
   {
     id: 'INS-3004',
     name: 'Aarti Singh',
-    email: 'aarti.singh@ntech.com',
+    email: 'aarti.singh@skillup.com',
     expertise: 'UI/UX Design',
     coursesAssigned: 0,
     joinedDate: '20 Sep, 2026',

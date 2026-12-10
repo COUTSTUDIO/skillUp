@@ -27,7 +27,7 @@ const Sidebar = ({ active, onSelect, onLogout, loggingOut = false, counts = {} }
       <div className="admin-sidebar__mobile-header">
         <div className="admin-sidebar__mobile-brand">
           <span className="admin-sidebar__logo-mark">N</span>
-          <span className="admin-sidebar__logo-text">NTECH Admin</span>
+          <span className="admin-sidebar__logo-text">SkillUp Admin</span>
         </div>
         <button
           type="button"
@@ -43,7 +43,7 @@ const Sidebar = ({ active, onSelect, onLogout, loggingOut = false, counts = {} }
 
       <div className="admin-sidebar__logo">
         <span className="admin-sidebar__logo-mark">N</span>
-        <span className="admin-sidebar__logo-text">NTECH Admin</span>
+        <span className="admin-sidebar__logo-text">SkillUp Admin</span>
       </div>
 
       <div className="admin-sidebar__section-label">Overview</div>

@@ -1,5 +1,5 @@
 /**
- * theme.css — the single source of truth for the NTECH design system.
+ * theme.css — the single source of truth for the SkillUp design system.
  *
  * Every colour, radius, motion curve and layout constant lives here.
  * Components must never hardcode a hex value; they reference these tokens
@@ -8,7 +8,7 @@
 
 :root {
   /* ---------------------------------------------------------------
-   * Brand palette — the fixed NTECH identity colours
+   * Brand palette — the fixed SkillUp identity colours
    * ------------------------------------------------------------ */
   --color-brand: #d9ff3f;
   --color-brand-soft: #efffa7;

@@ -97,19 +97,23 @@ function CourseRow({ course }) {
 }
 
 /** MyActiveCourses — the student's enrolled courses as a hairline-divided list. */
-export default function MyActiveCourses({ courses }) {
+export default function MyActiveCourses({ courses, showViewAll = true }) {
   return (
     <section id="my-courses" aria-labelledby="my-courses-title" className="scroll-mt-10">
       <SectionHeader
         id="my-courses-title"
         title="My active courses"
         hint="Courses you're currently enrolled in"
-        action={{ label: 'View all', href: '#my-courses' }}
+        action={showViewAll ? { label: 'View all', href: '/dashboard/my-courses' } : undefined}
       />
       <ul className="mt-4 divide-y divide-border overflow-hidden rounded-lg border border-border bg-background">
-        {courses.map((course) => (
+        {courses.length ? courses.map((course) => (
           <CourseRow key={course.id} course={course} />
-        ))}
+        )) : (
+          <li className="p-6 text-small text-muted">
+            You do not have any active courses yet. <Link to="/dashboard/courses" className="font-medium text-foreground underline underline-offset-4">Explore courses</Link>
+          </li>
+        )}
       </ul>
     </section>
   );

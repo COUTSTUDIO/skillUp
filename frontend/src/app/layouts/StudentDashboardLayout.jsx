@@ -1,42 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Navigate, Outlet } from 'react-router-dom';
-import { getStudentProfile } from '../../features/studentDashboard';
+import { Outlet, useOutletContext } from 'react-router-dom';
 import { DashboardNavbar } from '../../features/studentDashboard';
 
 export default function StudentDashboardLayout() {
-  const [profile, setProfile] = useState(null);
-  const [unauthorized, setUnauthorized] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    getStudentProfile()
-      .then((data) => {
-        if (active) {
-          setProfile({
-            name: data.fullName,
-            role: 'Student',
-            notifications: 0,
-          });
-        }
-      })
-      .catch((error) => {
-        if (active && /401|unauthorized|token/i.test(error.message)) {
-          setUnauthorized(true);
-        }
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (unauthorized) {
-    return <Navigate to="/auth" replace />;
-  }
-
-  const navbarProfile = profile || {
-    name: 'Student',
+  const user = useOutletContext();
+  const navbarProfile = {
+    name: user?.name || 'Student',
     role: 'Student',
     notifications: 0,
   };
@@ -44,6 +12,9 @@ export default function StudentDashboardLayout() {
   return (
     <>
       <DashboardNavbar profile={navbarProfile} />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-foreground focus:px-5 focus:py-3 focus:text-small focus:text-background">
+        Skip to content
+      </a>
       <Outlet />
     </>
   );

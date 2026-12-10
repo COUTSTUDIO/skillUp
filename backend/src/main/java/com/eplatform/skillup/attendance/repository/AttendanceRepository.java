@@ -1,0 +1,14 @@
+package com.eplatform.skillup.attendance.repository;
+
+import com.eplatform.skillup.attendance.entity.Attendance;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
+
+public interface AttendanceRepository extends JpaRepository<Attendance, UUID> {
+    List<Attendance> findAllByBatchIdAndAttendanceDate(UUID batchId, LocalDate attendanceDate);
+
+    void deleteAllByBatchId(UUID batchId);
+}

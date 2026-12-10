@@ -60,7 +60,7 @@ export default function CourseDetailsPage() {
     const payment = usePayment({
         onSuccess: () => {
             setIsEnrolled(true);
-            navigate('/dashboard#my-courses');
+            navigate('/dashboard/my-courses');
         },
     });
 
@@ -166,15 +166,8 @@ export default function CourseDetailsPage() {
 
     return (
         <div className="min-h-screen bg-background">
-            <a
-                href="#main"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-foreground focus:px-5 focus:py-3 focus:text-small focus:text-background"
-            >
-                Skip to content
-            </a>
-
             <main id="main">
-                <Container className="pb-16 pt-28">
+                <Container className="pb-16 pt-8">
                     {authChecked && !canViewCourse ? (
                         <VisitorRequired onOpen={() => setIsEnquiryOpen(true)} />
                     ) : error && (
@@ -191,7 +184,7 @@ export default function CourseDetailsPage() {
                                 isEnrolled={isEnrolled}
                                 isEnrolling={payment.isBusy}
                                 onEnroll={handleEnrollAction}
-                                backTo={authUser ? '/dashboard#courses' : '/'}
+                                backTo={authUser ? '/dashboard/courses' : '/'}
                             />
 
                             <div className="grid gap-4 lg:grid-cols-2">

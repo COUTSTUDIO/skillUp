@@ -18,7 +18,7 @@ function ActiveCourseNotFound() {
       <p className="type-small mt-2 text-muted">
         This course isn't one of your active enrollments, or is no longer available.
       </p>
-      <Button variant="outline" className="mt-6" onClick={() => navigate('/dashboard#my-courses')}>
+      <Button variant="outline" className="mt-6" onClick={() => navigate('/dashboard/my-courses')}>
         Back to my courses
       </Button>
     </div>
@@ -61,7 +61,7 @@ export default function MyActiveCoursePage() {
     setError('');
     try {
       await withdrawFromCourse(courseId);
-      navigate('/dashboard#my-courses');
+      navigate('/dashboard/my-courses');
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -71,15 +71,8 @@ export default function MyActiveCoursePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-foreground focus:px-5 focus:py-3 focus:text-small focus:text-background"
-      >
-        Skip to content
-      </a>
-
       <main id="main">
-        <Container className="pb-16 pt-28">
+        <Container className="pb-16 pt-8">
           {error && (
             <p role="alert" className="mb-6 rounded-md border border-red-300 bg-red-50 p-4 text-small text-red-900">
               {error}

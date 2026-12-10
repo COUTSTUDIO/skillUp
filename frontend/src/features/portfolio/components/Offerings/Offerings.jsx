@@ -22,7 +22,7 @@ export default function Offerings() {
                 What you actually get
               </h2>
               <p className="type-body-lg mt-5 max-w-measure-tight text-muted">
-                Four things every NTECH programme includes, whichever one you take.
+                Four things every SkillUp programme includes, whichever one you take.
               </p>
             </Reveal>
           </div>

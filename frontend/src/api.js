@@ -58,7 +58,7 @@ export function toCourseView(course, enrolled = false) {
     certificate: data.certificate || 'Course certificate',
     mentorship: data.mentorship ?? false,
     careerSupport: data.careerSupport ?? false,
-    instructor: data.instructor || 'NTECH Instructor',
+    instructor: data.instructor || 'SkillUp Instructor',
     materials: data.materials ?? data.resources?.length ?? data.syllabus?.length ?? 0,
     nextClass: data.nextClass || 'Not scheduled',
     progress: data.progress || 0,

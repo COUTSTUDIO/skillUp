@@ -5,7 +5,7 @@ const POINTS = [
   },
   {
     title: 'Reach motivated students',
-    body: 'NTECH students enroll to change careers — you spend your time with people who show up ready to work.',
+    body: 'SkillUp students enroll to change careers — you spend your time with people who show up ready to work.',
   },
   {
     title: 'Get paid for outcomes',
@@ -26,7 +26,7 @@ export default function BrandPanel() {
             N
           </span>
           <span className="font-[var(--font-display)] text-lg font-semibold tracking-tight">
-            NTECH
+            SkillUp
           </span>
         </div>
 
@@ -38,7 +38,7 @@ export default function BrandPanel() {
           Teach the skills that move careers forward.
         </h1>
         <p className="type-body-lg mt-4 max-w-sm text-[var(--color-inverse-muted)]">
-          Join the instructors building NTECH&rsquo;s hands-on courses, mentoring
+          Join the instructors building SkillUp&rsquo;s hands-on courses, mentoring
           students from first line of code to job offer.
         </p>
       </div>

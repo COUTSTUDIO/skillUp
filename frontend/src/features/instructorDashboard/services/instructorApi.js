@@ -17,7 +17,7 @@ import { INSTRUCTOR_ID } from '../config/instructorConfig';
  */
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
-const SESSION_KEY = 'ntech.instructor.session';
+const SESSION_KEY = 'skillup.instructor.session';
 
 export function getInstructorSession() {
   try {

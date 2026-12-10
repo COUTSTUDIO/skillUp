@@ -1,5 +1,5 @@
 import { apiUrl } from '../../../shared/config/api';
-const SIGNED_OUT_KEY = 'ntech.student.signedOut';
+const SIGNED_OUT_KEY = 'skillup.student.signedOut';
 
 export const isStudentSignedOut = () =>
     localStorage.getItem(SIGNED_OUT_KEY) === 'true';

@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.eplatform</groupId>
-	<artifactId>ntech</artifactId>
+	<artifactId>skillup</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>SkillUp</name>
 	<description/>
 	<url/>
 	<licenses>

@@ -14,7 +14,7 @@ export default function StudentMarquee() {
         </div>
       </Container>
 
-      <div className="logo-marquee mt-10" aria-label="Students learning with NTECH">
+      <div className="logo-marquee mt-10" aria-label="Students learning with SkillUp">
         <div className="logo-marquee__track">
           {[0, 1].map((set) => (
             <div key={set} className="logo-marquee__set" aria-hidden={set === 1}>

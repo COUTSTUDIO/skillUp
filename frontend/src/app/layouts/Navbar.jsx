@@ -76,7 +76,7 @@ function AccountMenu({ accountLabel, onSignOut, mobile = false }) {
   );
 }
 
-export default function Navbar({ links, brandName = 'NTECH' }) {
+export default function Navbar({ links, brandName = 'SkillUp' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
   const toggleRef = useRef(null);
@@ -214,7 +214,7 @@ export default function Navbar({ links, brandName = 'NTECH' }) {
           ) : (
             <>
               <Button onClick={() => navigate('/login')} variant="outline" size="sm">Login</Button>
-              <Button onClick={() => navigate('/signUp')} variant="primary" size="sm">Join NTECH</Button>
+              <Button onClick={() => navigate('/signUp')} variant="primary" size="sm">Join SkillUp</Button>
             </>
           )}
         </div>
@@ -243,7 +243,7 @@ export default function Navbar({ links, brandName = 'NTECH' }) {
                 Login
               </Button>
               <Button onClick={() => navigate('/signUp')} variant="primary" size="sm" className="h-8 px-2 text-[0.68rem]">
-                Join NTECH
+                Join SkillUp
               </Button>
             </>
           )}

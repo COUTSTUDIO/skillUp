@@ -5,10 +5,10 @@ import Icon from './Icon';
 import { Link, useLocation } from 'react-router-dom';
 
 const TABS = [
-  { label: 'Home', hash: '#home' },
-  { label: 'My Courses', hash: '#my-courses' },
-  { label: 'Explore courses', hash: '#courses' },
-  { label: 'Schedule', hash: '#schedule' },
+  { label: 'Home', to: '/dashboard' },
+  { label: 'My Courses', to: '/dashboard/my-courses' },
+  { label: 'Explore courses', to: '/dashboard/courses' },
+  { label: 'Schedule', to: '/dashboard#schedule' },
 ];
 
 /** Tracks the URL hash so the active tab follows in-page navigation. */
@@ -116,23 +116,49 @@ function ProfileMenu({ profile }) {
 
 /**
  * DashboardNavbar — the single top bar for the student dashboard. Brand and
- * account controls on the first row, section tabs on the second. NTECH's brand
- * mark appears here once and nowhere else on the page.
+ * brand, section tabs, and account controls share one horizontal row.
  */
 export default function DashboardNavbar({ profile }) {
   const { pathname, hash } = useLocation();
-  // A course page belongs to the "Explore courses" tab.
-  const onCoursePage = pathname.startsWith('/dashboard/courses');
-  const activeHash = onCoursePage ? '#courses' : TABS.some((tab) => tab.hash === hash) ? hash : '#home';
+  const activeTab = pathname === '/dashboard/my-courses' || pathname.startsWith('/dashboard/my-courses/')
+    ? '/dashboard/my-courses'
+    : pathname === '/dashboard/courses' || pathname.startsWith('/dashboard/courses/')
+      ? '/dashboard/courses'
+      : pathname === '/dashboard' && hash === '#schedule'
+        ? '/dashboard#schedule'
+        : '/dashboard';
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background-translucent backdrop-blur-md">
       <Container>
-        <div className="flex h-[var(--header-height)] items-center justify-between gap-4">
-          <a href="/dashboard" aria-label="NTECH — dashboard home" className="shrink-0 rounded-sm text-foreground">
+        <div className="flex h-[var(--header-height)] items-center gap-5">
+          <a href="/dashboard" aria-label="SkillUp — dashboard home" className="shrink-0 rounded-sm text-foreground">
             <BrandMark />
           </a>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <nav aria-label="Dashboard sections" className="min-w-0 flex-1 overflow-x-auto">
+            <ul className="flex w-max gap-6">
+              {TABS.map((tab) => {
+                const active = tab.to === activeTab;
+                return (
+                  <li key={tab.to}>
+                    <Link
+                      to={tab.to}
+                      aria-current={active ? 'true' : undefined}
+                      className={`type-small inline-flex h-[var(--header-height)] items-center whitespace-nowrap border-b-2 font-medium transition-colors duration-fast ease-standard ${
+                        active
+                          ? 'border-foreground text-foreground'
+                          : 'border-transparent text-muted hover:text-foreground'
+                      }`}
+                    >
+                      {tab.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <IconButton label="Messages">
               <Icon name="chat" />
             </IconButton>
@@ -145,29 +171,6 @@ export default function DashboardNavbar({ profile }) {
             <ProfileMenu profile={profile} />
           </div>
         </div>
-
-        <nav aria-label="Dashboard sections" className="relative -mb-px overflow-x-auto">
-          <ul className="flex gap-6">
-            {TABS.map((tab) => {
-              const active = tab.href === activeHash;
-              return (
-                <li key={tab.href}>
-                  <Link
-                    to={`/dashboard${tab.hash}`}
-                    aria-current={active ? 'true' : undefined}
-                    className={`type-small inline-flex h-12 items-center whitespace-nowrap border-b-2 font-medium transition-colors duration-fast ease-standard ${
-                      active
-                        ? 'border-foreground text-foreground'
-                        : 'border-transparent text-muted hover:text-foreground'
-                    }`}
-                  >
-                    {tab.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
       </Container>
     </header>
   );

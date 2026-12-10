@@ -25,7 +25,7 @@ export default function LoginForm({ onSwitchToRegister, onSwitchToForgot, adminM
       if (!authorization?.authenticated) {
         throw new Error('Admin session could not be verified. Please try again.');
       }
-      sessionStorage.removeItem('ntech.admin.signedOut');
+      sessionStorage.removeItem('skillup.admin.signedOut');
       navigate('/admin/dashboard', { replace: true });
     } catch (loginError) {
       setError(loginError.message || 'Unable to sign in. Please try again.');

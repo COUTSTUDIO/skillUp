@@ -1,6 +1,6 @@
-# NTECH SkillUp
+# SkillUp
 
-NTECH SkillUp is a course learning platform with a public course catalogue, student enrollment and learning dashboards, instructor batch management, and an admin console.
+SkillUp is a course learning platform with a public course catalogue, student enrollment and learning dashboards, instructor batch management, and an admin console.
 
 The application has two independently run parts:
 
@@ -25,7 +25,7 @@ The application has two independently run parts:
 ```text
 skillUp/
 ├── backend/
-│   ├── src/main/java/com/eplatform/ntech/
+│   ├── src/main/java/com/eplatform/skillup/
 │   │   ├── auth/                 signup, login, cookies, users
 │   │   ├── course/               course API, format rules, uploads
 │   │   ├── enrollment/           student course enrollments

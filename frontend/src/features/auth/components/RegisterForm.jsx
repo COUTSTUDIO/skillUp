@@ -220,7 +220,7 @@ export default function RegisterForm({ onSwitchToLogin }) {
                 disabled={loading}
                 className="w-full py-3 px-4 rounded-full font-medium bg-[var(--color-primary)] text-[var(--color-foreground)] hover:brightness-95 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] disabled:opacity-60 disabled:cursor-not-allowed"
             >
-                {loading ? 'Creating account...' : 'Join NTECH'}
+                {loading ? 'Creating account...' : 'Join SkillUp'}
             </button>
 
             {/* Login */}

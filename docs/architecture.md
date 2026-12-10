@@ -36,7 +36,7 @@ Student authentication uses JWT access and refresh tokens in HTTP-only cookies, 
 
 ## Backend organization
 
-The backend is grouped by domain under `com.eplatform.ntech`: authentication/security, courses, enrollments, payments, students, instructors, batches, assignments, attendance, live classes, visitors, and admin operations. Each domain generally contains a controller, service, DTOs, and repositories/entities as needed.
+The backend is grouped by domain under `com.eplatform.skillup`: authentication/security, courses, enrollments, payments, students, instructors, batches, assignments, attendance, live classes, visitors, and admin operations. Each domain generally contains a controller, service, DTOs, and repositories/entities as needed.
 
 ## Administration and instruction
 

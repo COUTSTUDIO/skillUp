@@ -34,7 +34,7 @@ export default function GreetingHeader({ name, pending = 0, stats }) {
           {greeting}, {firstName} <span aria-hidden="true">👋</span>
         </h1>
         <p className="type-small mt-2 text-muted">
-          Welcome to NTECH
+          Welcome to SkillUp
           {pending > 0
             ? ` — you have ${pending} pending ${pending === 1 ? 'assignment' : 'assignments'}.`
             : ', check your priority learning.'}
