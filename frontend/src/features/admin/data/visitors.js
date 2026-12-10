@@ -1,0 +1,77 @@
+/**
+ * Mock visitor records.
+ * A "visitor" is anyone who has browsed the site without creating an
+ * account yet — tracked so admins can see interest before signup.
+ */
+export const visitorsData = [
+  {
+    id: 'VIS-1001',
+    name: 'Ananya Rao',
+    email: 'ananya.rao@gmail.com',
+    source: 'Google Search',
+    firstVisit: '02 Sep, 2026',
+    lastVisit: '25 Sep, 2026',
+    pagesViewed: 14,
+    status: 'Returning',
+  },
+  {
+    id: 'VIS-1002',
+    name: 'Karthik Iyer',
+    email: 'karthik.iyer@outlook.com',
+    source: 'Instagram Ad',
+    firstVisit: '18 Sep, 2026',
+    lastVisit: '24 Sep, 2026',
+    pagesViewed: 6,
+    status: 'Returning',
+  },
+  {
+    id: 'VIS-1003',
+    name: 'Fatima Sheikh',
+    email: 'fatima.sheikh@yahoo.com',
+    source: 'Referral',
+    firstVisit: '25 Sep, 2026',
+    lastVisit: '25 Sep, 2026',
+    pagesViewed: 3,
+    status: 'New',
+  },
+  {
+    id: 'VIS-1004',
+    name: 'Rohan Deshmukh',
+    email: 'rohan.deshmukh@gmail.com',
+    source: 'LinkedIn',
+    firstVisit: '10 Sep, 2026',
+    lastVisit: '23 Sep, 2026',
+    pagesViewed: 21,
+    status: 'Returning',
+  },
+  {
+    id: 'VIS-1005',
+    name: 'Meera Pillai',
+    email: 'meera.pillai@gmail.com',
+    source: 'Google Search',
+    firstVisit: '26 Sep, 2026',
+    lastVisit: '26 Sep, 2026',
+    pagesViewed: 2,
+    status: 'New',
+  },
+  {
+    id: 'VIS-1006',
+    name: 'Vikram Nair',
+    email: 'vikram.nair@hotmail.com',
+    source: 'YouTube',
+    firstVisit: '14 Sep, 2026',
+    lastVisit: '20 Sep, 2026',
+    pagesViewed: 9,
+    status: 'Returning',
+  },
+  {
+    id: 'VIS-1007',
+    name: 'Sanya Kapoor',
+    email: 'sanya.kapoor@gmail.com',
+    source: 'Referral',
+    firstVisit: '22 Sep, 2026',
+    lastVisit: '22 Sep, 2026',
+    pagesViewed: 4,
+    status: 'New',
+  },
+];

@@ -1,0 +1,121 @@
+/**
+ * typography.css — type tokens and the responsive scale.
+ *
+ * Bricolage Grotesque carries display and headings: it has tight, slightly
+ * irregular proportions that keep large type from feeling like default UI.
+ * Instrument Sans carries body copy: neutral, highly legible at small sizes.
+ *
+ * Swapping either family below re-types the entire site.
+ */
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Avenir Next', 'Helvetica Neue', sans-serif;
+  --font-body: 'Instrument Sans', 'Avenir Next', 'Helvetica Neue', sans-serif;
+
+  /* Fluid scale. Minimums are tuned for 360px, maximums for 1440px+. */
+  --text-display: clamp(2.5rem, 5.8vw, 4.5rem);
+  --text-h1: clamp(2.5rem, 5.6vw, 4.5rem);
+  --text-h2: clamp(2rem, 3.8vw, 3.25rem);
+  --text-h3: clamp(1.375rem, 1.9vw, 1.75rem);
+  --text-body-lg: clamp(1.0625rem, 1.15vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-caption: 0.8125rem;
+
+  /* Line heights pair with the scale above: tighter as type grows. */
+  --leading-display: 1.02;
+  --leading-heading: 1.06;
+  --leading-subheading: 1.2;
+  --leading-body: 1.62;
+
+  --tracking-display: 0;
+  --tracking-heading: 0;
+  --tracking-body: 0;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+/* -------------------------------------------------------------------
+ * Base element typography
+ * ---------------------------------------------------------------- */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  font-weight: var(--weight-regular);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+/* -------------------------------------------------------------------
+ * Type utilities — the named steps of the scale
+ * ---------------------------------------------------------------- */
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-semibold);
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.type-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.55;
+}
+
+.type-small {
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.type-caption {
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+/* Numerals in data contexts should align in columns. */
+.type-numeric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-display);
+}

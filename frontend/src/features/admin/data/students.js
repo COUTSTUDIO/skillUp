@@ -1,0 +1,68 @@
+/**
+ * Mock student records, matching the course catalog on the public site.
+ */
+export const studentsData = [
+  {
+    id: 'STU-2001',
+    name: 'Ishaan Bhatt',
+    email: 'ishaan.bhatt@gmail.com',
+    course: 'Full Stack Development',
+    enrollDate: '12 Jun, 2026',
+    progress: 68,
+    status: 'Active',
+  },
+  {
+    id: 'STU-2002',
+    name: 'Priya Menon',
+    email: 'priya.menon@gmail.com',
+    course: 'Java Programming',
+    enrollDate: '03 Jul, 2026',
+    progress: 100,
+    status: 'Completed',
+  },
+  {
+    id: 'STU-2003',
+    name: 'Arjun Malhotra',
+    email: 'arjun.malhotra@outlook.com',
+    course: 'Data Analytics',
+    enrollDate: '20 Aug, 2026',
+    progress: 34,
+    status: 'Active',
+  },
+  {
+    id: 'STU-2004',
+    name: 'Divya Krishnan',
+    email: 'divya.krishnan@gmail.com',
+    course: 'UI/UX Design',
+    enrollDate: '05 May, 2026',
+    progress: 12,
+    status: 'Inactive',
+  },
+  {
+    id: 'STU-2005',
+    name: 'Nikhil Sharma',
+    email: 'nikhil.sharma@yahoo.com',
+    course: 'Full Stack Development',
+    enrollDate: '29 Aug, 2026',
+    progress: 41,
+    status: 'Active',
+  },
+  {
+    id: 'STU-2006',
+    name: 'Ritika Joshi',
+    email: 'ritika.joshi@gmail.com',
+    course: 'Data Analytics',
+    enrollDate: '14 Apr, 2026',
+    progress: 100,
+    status: 'Completed',
+  },
+  {
+    id: 'STU-2007',
+    name: 'Aditya Verma',
+    email: 'aditya.verma@gmail.com',
+    course: 'Java Programming',
+    enrollDate: '02 Sep, 2026',
+    progress: 8,
+    status: 'Active',
+  },
+];

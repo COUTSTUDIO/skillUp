@@ -1,0 +1,10 @@
+export { default as AuthPage } from './pages/AuthPage';
+export { default as AuthLayout } from '../../app/layouts/AuthLayout';
+export { default as LoginForm } from './components/LoginForm';
+export { default as RegisterForm } from './components/RegisterForm';
+export { default as ForgotPasswordForm } from './components/ForgotPasswordForm';
+export { default as InstructorRegistrationPage } from './pages/InstructorRegistrationPage';
+export { default as PublicRoute } from './routes/PublicRoute';
+export { default as ProtectedRoute } from './routes/ProtectedRoute';
+export { default as OAuthSuccessRedirect } from './components/OAuthSuccessRedirect';
+export { logoutUser } from './api/auth';

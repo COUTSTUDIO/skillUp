@@ -1,0 +1,11 @@
+package com.eplatform.ntech.student.repository;
+
+import com.eplatform.ntech.student.entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface StudentRepository extends JpaRepository<Student, UUID> {
+    Student findByUserId(UUID userId);
+    boolean existsByUserId(UUID userId);
+}

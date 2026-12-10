@@ -1,0 +1,91 @@
+/**
+ * theme.css — the single source of truth for the NTECH design system.
+ *
+ * Every colour, radius, motion curve and layout constant lives here.
+ * Components must never hardcode a hex value; they reference these tokens
+ * directly or via the Tailwind aliases defined in tailwind.config.js.
+ */
+
+:root {
+  /* ---------------------------------------------------------------
+   * Brand palette — the fixed NTECH identity colours
+   * ------------------------------------------------------------ */
+  --color-brand: #d9ff3f;
+  --color-brand-soft: #efffa7;
+  --color-blue: #3154bd;
+  --color-blue-soft: #e9edff;
+  --color-pink: #f3d9d2;
+  --color-pink-soft: #fff0eb;
+  --color-yellow: #f4df69;
+  --color-yellow-soft: #fff8d3;
+  --color-ink: #0b123d;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Semantic colour roles */
+  --color-primary: var(--color-brand);
+  --color-primary-soft: var(--color-brand-soft);
+  --color-secondary: var(--color-blue);
+  --color-secondary-soft: var(--color-blue-soft);
+  --color-background: #fcfcfa;
+  --color-surface: #f2f3ef;
+  --color-surface-strong: #e3e6df;
+  --color-foreground: var(--color-ink);
+  --color-muted: #5d6475;
+  --color-muted-soft: #818798;
+  --color-border: #dfe2dc;
+  --color-border-strong: #c8cdc2;
+  --color-dark-section: #10184b;
+
+  --color-primary-deep: #0b123d;
+  --color-secondary-deep: #1b328e;
+
+  --color-primary-tint: color-mix(in srgb, var(--color-primary) 68%, #ffffff);
+  --color-secondary-tint: color-mix(in srgb, var(--color-secondary) 54%, #ffffff);
+  --color-secondary-wash: color-mix(in srgb, var(--color-secondary) 24%, #ffffff);
+  --color-pink-tint: color-mix(in srgb, var(--color-pink) 72%, #ffffff);
+  --color-yellow-tint: color-mix(in srgb, var(--color-yellow) 72%, #ffffff);
+
+  --color-on-primary-muted: color-mix(in srgb, var(--color-foreground) 72%, var(--color-primary));
+  --color-background-translucent: color-mix(in srgb, var(--color-background) 88%, transparent);
+
+  --color-inverse: var(--color-white);
+  --color-inverse-muted: #bec7eb;
+  --color-inverse-border: #303b82;
+  --color-focus: var(--color-primary);
+
+  /* ---------------------------------------------------------------
+   * Layout
+   * ------------------------------------------------------------ */
+  --container-max-width: 84rem;
+  --space-gutter: 1.25rem;
+  --space-section: clamp(5rem, 9vw, 8.5rem);
+  --space-section-sm: clamp(3rem, 6vw, 5.5rem);
+
+  --measure: 62ch;
+  --measure-tight: 46ch;
+
+  /* ---------------------------------------------------------------
+   * Radius — hierarchy is encoded in radius, not applied uniformly
+   * ------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---------------------------------------------------------------
+   * Elevation — used once, on the hero panel; borders do the rest
+   * ------------------------------------------------------------ */
+  --shadow-lifted: 0 20px 48px -28px rgba(11, 18, 61, 0.32);
+
+  /* ---------------------------------------------------------------
+   * Motion
+   * ------------------------------------------------------------ */
+  --duration-fast: 140ms;
+  --duration-normal: 260ms;
+  --duration-slow: 620ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.1, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --header-height: 4.5rem;
+}
